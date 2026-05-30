@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Linsece Online Brokerage</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #F8F9FC;
+  color: #0A2A66;
+  overflow-x: hidden;
+}
+
+:root {
+  --navy: #0A2A66;
+  --green: #2FA84F;
+  --light: #F8F9FC;
+  --card: #ffffff;
+  --shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+section {
+  padding: 90px 8%;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Poppins', sans-serif;
+}
+
+p {
+  line-height: 1.8;
+  color: #4f5d75;
+}
+
+/* ================= LAYOUT COMPONENTS ================= */
+
+.section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-title h2 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  color: var(--navy);
+}
+
+.section-title p {
+  max-width: 850px;
+  margin: auto;
+  font-size: 18px;
+}
+
+.caption-container {
+  position: relative;
+  width: 100%;
+}
+
+.image-caption-text {
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #5b6780;
+  max-width: 92%;
+  position: relative;
+  padding-left: 18px;
+  border-left: 3px solid var(--green);
+  text-align: left;
+  transition: .35s ease;
+}
+
+.image-caption-text:hover {
+  color: var(--navy);
+  transform: translateX(6px);
+}
+
+.image-caption-text span {
+  color: var(--navy);
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  margin-right: 6px;
+  letter-spacing: .3px;
+}
+
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s ease;
+}
+
+.fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ================= NAVBAR ================= */
+
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  background: white;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--navy);
+  font-family: 'Poppins';
+}
+
+.logo span {
+  color: var(--green);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.nav-btn {
+  background: var(--green);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all .35s ease;
+}
+
+.nav-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(47, 168, 79, .3);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  padding-top: 170px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 70px;
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at top right, rgba(47, 168, 79, .15), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(10, 42, 102, .12), transparent 35%);
+}
+
+.hero h1 {
+  font-size: 70px;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  color: var(--navy);
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 35px;
+  max-width: 700px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 45px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--green), #43d66c);
+  color: white;
+  padding: 16px 34px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  transition: all .35s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 35px rgba(47, 168, 79, .35);
+}
+
+.btn-secondary {
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  padding: 16px 34px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all .35s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--navy);
+  color: white;
+  transform: translateY(-4px);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: white;
+  padding: 20px 28px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: .4s;
+}
+
+.stat:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(47, 168, 79, .15), 0 0 25px rgba(47, 168, 79, .12);
+}
+
+.stat h3 {
+  color: var(--green);
+  font-size: 30px;
+}
+
+.dashboard {
+  position: relative;
+  animation: float 5s ease-in-out infinite;
+}
+
+.dashboard img {
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= CARDS GRID ================= */
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  padding: 35px;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+  margin: 20px 0;
+  font-size: 24px;
+}
+
+.icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  background: rgba(47, 168, 79, .12);
+}
+
+/* ================= STRATEGIC & FEATURES ================= */
+
+.strategy-image {
+  margin-top: 60px;
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.feature {
+  background: white;
+  padding: 35px;
+  border-radius: 24px;
+  display: flex;
+  gap: 20px;
+  box-shadow: var(--shadow);
+}
+
+.feature-icon {
+  min-width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--navy), var(--green));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 30px;
+}
+
+/* ================= BUSINESS MODEL (BMC) ================= */
+
+.bmc {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.bmc-card {
+  background: white;
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  min-height: 240px;
+}
+
+.bmc-card h3 {
+  margin-bottom: 18px;
+  color: var(--green);
+}
+
+/* ================= FINANCIAL & PROTOTYPES ================= */
+
+.chart {
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.chart img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.phone {
+  background: white;
+  padding: 20px;
+  border-radius: 35px;
+  box-shadow: var(--shadow);
+}
+
+.phone img {
+  width: 100%;
+  border-radius: 25px;
+}
+
+/* ================= VERTICAL TIMELINE ================= */
+
+.timeline {
+  position: relative;
+  max-width: 1100px;
+  margin: 60px auto 0 auto;
+  padding: 10px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--green), var(--navy));
+  border-radius: 4px;
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 20px 40px;
+  box-sizing: border-box;
+}
+
+.timeline-item.left { left: 0; }
+.timeline-item.right { left: 50%; }
+
+.timeline-content {
+  background: white;
+  padding: 35px;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(10, 42, 102, 0.1);
+}
+
+.timeline-content h3 {
+  color: var(--navy);
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.timeline-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border: 4px solid var(--green);
+  border-radius: 50%;
+  top: 55px;
+  z-index: 10;
+  transition: background 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--navy);
+}
+
+.timeline-item.left .timeline-dot { right: -9px; }
+.timeline-item.right .timeline-dot { left: -9px; }
+
+/* ================= TESTIMONIALS ================= */
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 40px auto 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.testimonial {
+  background: white;
+  padding: 45px;
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.testimonial:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(10, 42, 102, 0.08);
+}
+
+.testimonial::before {
+  content: '“';
+  position: absolute;
+  font-size: 150px;
+  color: rgba(47, 168, 79, 0.09);
+  top: -30px;
+  left: 20px;
+  font-family: serif;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.testimonial p {
+  color: #55657e;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+  font-style: italic;
+}
+
+.testimonial h4 {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* ================= COST STRUCTURE ================= */
+
+#cost-structure {
+  position: relative;
+  padding: 140px 5%;
+  background-color: #ffffff;
+  background-image: 
+    radial-gradient(circle at 80% 10%, rgba(47, 168, 79, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 15% 80%, rgba(10, 42, 102, 0.05) 0%, transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  overflow: hidden;
+}
+
+#cost-structure .section-title {
+  text-align: center;
+  margin-bottom: 70px;
+  position: relative;
+  z-index: 2;
+}
+
+#cost-structure .roadmap-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 100px;
+  background: rgba(47, 168, 79, 0.08);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  border: 1px solid rgba(47, 168, 79, 0.15);
+}
+
+#cost-structure .section-title h2 {
+  font-size: 48px;
+  line-height: 1.15;
+  color: var(--navy);
+  margin-bottom: 20px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+#cost-structure .section-title p {
+  max-width: 720px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #52607a;
+}
+
+.cost-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cost-card {
+  position: relative;
+  padding: 40px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 42, 102, 0.06);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.02), 
+    0 10px 15px -3px rgba(10, 42, 102, 0.03);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cost-card::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 4px;
+  height: 32px;
+  background: var(--green);
+  border-radius: 0 4px 4px 0;
+  opacity: 0.7;
+  transition: height 0.4s ease, opacity 0.4s ease;
+}
+
+.cost-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(47, 168, 79, 0.3);
+  box-shadow: 
+    0 20px 40px -15px rgba(10, 42, 102, 0.08),
+    0 0 0 1px rgba(47, 168, 79, 0.05);
+}
+
+.cost-card:hover::before {
+  height: 50px;
+  opacity: 1;
+}
+
+.cost-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 28px;
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3d7c 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(10, 42, 102, 0.12);
+  transition: transform 0.4s ease;
+}
+
+.cost-card:hover .cost-icon {
+  transform: scale(1.05);
+}
+
+.cost-card h3 {
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--navy);
+  margin-bottom: 14px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.cost-card p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #52607a;
+  margin: 0;
+}
+
+.cost-card strong {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.cost-card .light {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 168, 79, 0.04), transparent 70%);
+  top: -40px;
+  right: -40px;
+  pointer-events: none;
+}
+
+/* ================= TRADING & ORDER BOOK ================= */
+
+#order-book {
+  padding: 120px 8%;
+  background: 
+    radial-gradient(circle at top right, rgba(47, 168, 79, .12), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(10, 42, 102, .08), transparent 35%),
+    #f8fbff;
+}
+
+.center {
+  text-align: center;
+  max-width: 850px;
+  margin: auto auto 60px auto;
+}
+
+.center h2 {
+  font-size: 52px;
+  color: #0A2A66;
+  margin-bottom: 18px;
+}
+
+.center p {
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.trading-layout {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.trading-card {
+  background: white;
+  border-radius: 35px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(10, 42, 102, .08);
+  position: relative;
+  overflow: hidden;
+  min-height: 900px;
+}
+
+.trading-card::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(47, 168, 79, .12), transparent 70%);
+  top: -120px;
+  right: -120px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.stock-info {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.stock-symbol {
+  width: 70px;
+  height: 70px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0A2A66, #18469a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.stock-info h3 {
+  color: #0A2A66;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.stock-info p {
+  color: #6b7690;
+}
+
+.stock-selector select {
+  border: none;
+  background: #f4f7fd;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0A2A66;
+  cursor: pointer;
+  min-width: 220px;
+}
+
+.stock-selector select:focus {
+  outline: none;
+  border: 2px solid #2fa84f;
+}
+
+.market-status {
+  background: rgba(47, 168, 79, .12);
+  color: #2fa84f;
+  padding: 12px 18px;
+  border-radius: 100px;
+  font-weight: 700;
+}
+
+.live-price-box {
+  background: linear-gradient(135deg, #081f4d, #123d8b);
+  border-radius: 28px;
+  padding: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  margin-bottom: 28px;
+}
+
+.live-price-box span {
+  opacity: .7;
+}
+
+.live-price-box h1 {
+  font-size: 56px;
+  margin-top: 10px;
+}
+
+.price-change {
+  background: rgba(255, 255, 255, .12);
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 20px;
+  color: #7dffab;
+}
+
+/* MINI STATS PREMIER SYSTEM */
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.mini-card {
+  background: white;
+  border: 1px solid rgba(10, 42, 102, .08);
+  padding: 25px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(10, 42, 102, .06);
+  transition: .3s ease;
+}
+
+.mini-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(10, 42, 102, .10);
+}
+
+.mini-card small {
+  display: block;
+  margin-bottom: 8px;
+  color: #6b7690;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mini-card strong {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0A2A66;
+}
+
+/* TOGGLE DESIGN */
+.trade-toggle {
+  display: flex;
+  background: #eef3ff;
+  padding: 8px;
+  border-radius: 18px;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.trade-btn {
+  flex: 1;
+  height: 58px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s ease;
+  color: #0A2A66;
+}
+
+.trade-btn:hover {
+  transform: translateY(-2px);
+}
+
+.trade-btn.active {
+  background: linear-gradient(135deg, #2fa84f, #49d86f);
+  color: white;
+  box-shadow: 0 10px 25px rgba(47, 168, 79, .25);
+}
+
+/* TRADING FORM */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-box label {
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #0A2A66;
+}
+
+.input-box input,
+.input-box select {
+  height: 60px;
+  border: none;
+  background: #f4f7fd;
+  border-radius: 18px;
+  padding: 0 18px;
+  font-size: 16px;
+  outline: none;
+  transition: .3s;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+  background: white;
+  border: 2px solid #2fa84f;
+}
+
+.slider-box {
+  margin: 25px 0 35px;
+}
+
+.slider-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-weight: 700;
+  color: #0A2A66;
+}
+
+.slider-box input {
+  width: 100%;
+}
+
+.summary-box {
+  background: #f7faff;
+  padding: 25px;
+  border-radius: 24px;
+  margin-bottom: 25px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.summary-item:last-child {
+  margin-bottom: 0;
+}
+
+.summary-item span { color: #6b7690; }
+.summary-item strong { color: #0A2A66; }
+
+.confirm-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.confirm-box label {
+  color: #6b7690;
+  line-height: 1.6;
+}
+
+.submit-order {
+  width: 100%;
+  height: 70px;
+  border: none;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #2fa84f, #43d66c);
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .35s ease;
+  box-shadow: 0 18px 35px rgba(47, 168, 79, .25);
+}
+
+.submit-order:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 45px rgba(47, 168, 79, .35);
+}
+
+/* RIGHT SIDE MARKET PANEL */
+.market-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.market-card,
+.activity-card {
+  background: white;
+  padding: 35px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(10, 42, 102, .08);
+}
+
+.market-card h3,
+.activity-card h3 {
+  margin-bottom: 25px;
+  color: #0A2A66;
+  font-size: 28px;
+}
+
+.graph-box {
+  height: 260px;
+  background: linear-gradient(180deg, rgba(47, 168, 79, .08), rgba(10, 42, 102, .04));
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.graph-line {
+  position: absolute;
+  width: 120%;
+  height: 5px;
+  background: linear-gradient(90deg, #2fa84f, #7dffab);
+  top: 55%;
+  left: -10%;
+  border-radius: 20px;
+  transform: rotate(-8deg);
+  box-shadow: 0 0 25px rgba(47, 168, 79, .45);
+}
+
+.pulse {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #2fa84f;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.pulse1 { top: 48%; left: 35%; }
+.pulse2 { top: 40%; right: 20%; }
+
+.activity-card {
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(10, 42, 102, .08);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item strong { color: #0A2A66; }
+.activity-item p { color: #6b7690; margin-top: 6px; }
+
+.green { color: #2fa84f; font-weight: 700; }
+.red { color: #e63946; font-weight: 700; }
+
+/* ================= TEAM ================= */
+
+#team {
+  background: linear-gradient(135deg, #081f4d, #0A2A66);
+}
+
+.team-subtitle {
+  text-align: center;
+  color: #8fb0ff;
+  margin-bottom: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.team-title {
+  text-align: center;
+  color: white;
+  font-size: 48px;
+  margin-bottom: 60px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.team-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 40px 30px;
+  border-radius: 28px;
+  text-align: center;
+  transition: .4s;
+  backdrop-filter: blur(10px);
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(47, 168, 79, .5);
+}
+
+.team-image {
+  width: 120px;
+  height: 120px;
+  margin: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 22px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+}
+
+.team-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-name {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.team-role {
+  color: #9fc5ff;
+  font-size: 15px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 70px 8%;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+
+footer h3 {
+  margin-bottom: 20px;
+}
+
+footer p, footer a {
+  color: #d7dff1;
+  text-decoration: none;
+  line-height: 2;
+}
+
+footer a:hover {
+  color: white;
+}
+
+.copyright {
+  margin-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 30px;
+  text-align: center;
+}
+
+/* ================= PROGRESSIVE SMART RESPONSIVENESS ================= */
+
+@media (max-width: 1100px) {
+  .hero, .grid-4, .features, .phones, .bmc, .roadmap, .testimonials, .team-grid, .trading-layout, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero h1 {
+    font-size: 52px;
+  }
+  
+  nav ul {
+    display: none;
+  }
+
+  #cost-structure {
+    padding: 100px 4%;
+  }
+  
+  #cost-structure .section-title h2 {
+    font-size: 40px;
+  }
+  
+  .cost-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media(max-width: 900px) {
+  .timeline::before {
+    left: 20px;
+    transform: none;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding-left: 55px;
+    padding-right: 20px;
+  }
+
+  .timeline-item.left, .timeline-item.right {
+    left: 0;
+  }
+
+  .timeline-item.left .timeline-dot, .timeline-item.right .timeline-dot {
+    left: 11px;
+  }
+}
+
+@media (max-width: 850px) {
+  .testimonials {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 15px;
+  }
+  
+  .testimonial {
+    padding: 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  #cost-structure {
+    padding: 80px 20px;
+  }
+
+  #cost-structure .section-title {
+    margin-bottom: 45px;
+  }
+
+  #cost-structure .section-title h2 {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+  }
+
+  #cost-structure .section-title p {
+    font-size: 16px;
+  }
+
+  .cost-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cost-card {
+    padding: 32px 24px;
+  }
+
+  #order-book {
+    padding: 80px 5%;
+  }
+
+  .form-grid, .mini-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .top-bar, .live-price-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .center h2 {
+    font-size: 38px;
+  }
+
+  .live-price-box h1 {
+    font-size: 42px;
+  }
+
+  .trading-card, .market-card, .activity-card {
+    padding: 25px;
+  }
+}
+</style>
+
+<script>
+
+</script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Mutal Funds Borek<span>age</span></div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#funds">Funds</a></li>
+      <li><a href="#revenue">Revenue</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn">Get Started</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div>
+      <h1>
+        Linsece Online Brokerage
+        <span>Democratizing Mutual Fund Investments</span>
+      </h1>
+      <p>
+        Linsece is a next-generation fintech platform designed to simplify access to professionally managed mutual funds. 
+        Our ecosystem bridges the gap between traditional savings and modern investment opportunities through a seamless, 
+        beginner-friendly digital experience.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary">Get Started</a>
+        <a href="#funds" class="btn-secondary">Explore Funds</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>25%+</h3>
+          <p>Target Yield</p>
+        </div>
+        <div class="stat">
+          <h3>24/7</h3>
+          <p>Digital Access</p>
+        </div>
+        <div class="stat">
+          <h3>0.5–1%</h3>
+          <p>Commission Fee</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO IMAGE WITH CAPTION -->
+    <div class="dashboard">
+      <img src="WhatsApp Image 2026-05-27 at 4.26.38 PM.jpeg" alt="Problem Statement Diagram">
+      <p class="image-caption-text">
+        <span>Diagram Analysis:</span>
+        This diagram illustrates the gap between traditional banking returns
+        and market complexity.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROBLEM SECTION -->
+  <section>
+    <div class="section-title">
+      <h2>Problem Statement</h2>
+      <p>
+        Traditional savings accounts frequently fail to outperform inflation, leaving many individuals searching for 
+        alternative investment opportunities. However, entering the financial markets independently can be highly complex 
+        for first-time investors due to technical barriers, lack of financial literacy, and exposure to unmanaged risks.
+      </p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="icon">📉</div>
+        <h3>Low Bank Returns</h3>
+        <p>Traditional savings products offer limited growth opportunities and often struggle to preserve purchasing power against rising inflation.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤔</div>
+        <h3>Confused Investors</h3>
+        <p>Many individuals want to invest but lack the market expertise required to evaluate opportunities and manage risk effectively.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Complex Markets</h3>
+        <p>The stock market environment can feel overwhelming due to technical indicators, trading systems, and portfolio management challenges.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Linsece Solution</h3>
+        <p>Linsece creates a simplified gateway to professionally managed mutual funds, allowing users to invest confidently and securely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGIC SOLUTION -->
+  <section id="solutions">
+    <div class="section-title">
+      <h2>Strategic Solution</h2>
+      <p>
+        Linsece operates as a modern hybrid between a digital broker-dealer platform and a managed mutual fund ecosystem. 
+        The platform aggregates retail investor capital into diversified funds managed by professionals, helping investors 
+        achieve higher return potential while minimizing operational complexity.
+      </p>
+    </div>
+
+    <!-- STRATEGIC IMAGE WITH CAPTION -->
+    <div class="caption-container">
+      <img class="strategy-image" src="ChatGPT Image May 27, 2026, 05_31_29 PM.png" alt="Strategic Solution Framework">
+      <p class="image-caption-text">
+        <span>Strategy Map:</span>
+        An operational view of capital aggregation, detailing how retail investments are bundled securely into high-performance, institutional-grade diversified structures.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="section-title">
+      <h2>Why Linsece?</h2>
+      <p>Linsece combines institutional-grade financial infrastructure with a beginner-friendly user experience, creating a platform designed for modern retail investors seeking growth, security, and accessibility.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">💹</div>
+        <div>
+          <h3>Higher Return Potential</h3>
+          <p>Linsece focuses on professionally managed investment strategies targeting superior long-term performance compared to conventional savings products.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🛡</div>
+        <div>
+          <h3>Risk Management</h3>
+          <p>Diversified portfolios and expert fund allocation strategies are designed to balance growth opportunities with responsible risk exposure.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📱</div>
+        <div>
+          <h3>Seamless Digital Experience</h3>
+          <p>Investors can monitor portfolios, execute transactions, and analyze fund performance through a clean and modern fintech interface.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">👨‍💼</div>
+        <div>
+          <h3>Beginner Friendly</h3>
+          <p>The platform is intentionally designed to simplify investing for individuals with little or no prior market knowledge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FINANCIAL PROJECTION -->
+  <section id="funds">
+    <div class="section-title">
+      <h2>Financial Projection</h2>
+      <p>Linsece is positioned for rapid growth through scalable technology infrastructure and increasing investor adoption. The projected financial trajectory reflects expansion in user acquisition, assets under management, and transaction-based revenue.</p>
+    </div>
+
+    <div class="chart">
+      <img src="ChatGPT Image May 27, 2026, 05_52_48 PM.png" alt="Financial Performance Chart">
+      <p class="image-caption-text">
+        <span>Growth Forecast:</span>
+        Quantitative model showcasing compounding assets under management (AUM) and baseline transactional scaling across the first three fiscal cycles.
+      </p>
+
+      <div style="margin-top:40px; display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+        <div class="stat">
+          <h3> 1%-2%</h3>
+          <p>Target Market</p>
+        </div>
+        <div class="stat">
+          <h3>7B</h3>
+          <p>Projected AUM</p>
+        </div>
+        <div class="stat">
+          <h3>300%</h3>
+          <p>Growth Potential</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVENUE MODEL -->
+  <section id="revenue">
+    <div class="section-title">
+      <h2>Revenue Model</h2>
+      <p>Linsece generates revenue through a commission-based transaction model. The platform earns a percentage fee whenever investors buy or sell mutual fund units through the ecosystem.</p>
+    </div>
+
+    <!-- REVENUE IMAGE WITH CAPTION -->
+    <div class="caption-container">
+      <img class="strategy-image" src="ChatGPT Image May 27, 2026, 05_42_07 PM.png" alt="Revenue Model Architecture">
+      <p class="image-caption-text">
+        <span>Monetization Flow:</span>
+This transaction-driven model ensures a strict alignment of interests—Linsece only thrives and grows organically as its investors grow their capital.      </p>
+    </div>
+  </section>
+
+  <!-- UI PROTOTYPE -->
+  <section>
+    <div class="section-title">
+      <h2>Mobile App Prototype</h2>
+      <p>The Linsece mobile application delivers a modern fintech experience through intuitive navigation, advanced investment analytics, and seamless portfolio monitoring optimized for retail investors.</p>
+    </div>
+    <p class="image-caption-text" style="max-width: 100%;">
+      <span>Interface Showcase:</span>
+      Live-rendered Figma mockups of the onboard, discovery matrix, and transaction modules optimized carefully for native deployment.
+    </p>
+  </section>
+
+  <!-- ================= ROADMAP SECTION ================= -->
+
+<section>
+
+    <div class="section-title">
+      <h2>2026 Roadmap</h2>
+      <p>
+        Linsece aims to transition from a high-potential fintech concept into a fully scalable investment ecosystem through 
+        phased product development and strategic market expansion.
+      </p>
+    </div>
+
+    <div class="timeline">
+      
+      <div class="timeline-item left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Phase 1 — Idea</h3>
+          <p>Business model validation, fintech market research, and mutual fund integration strategy development.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Phase 2 — MVP</h3>
+          <p>Launching the initial fintech platform prototype with onboarding and portfolio management capabilities.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Phase 3 — Public Launch</h3>
+          <p>Official investor onboarding, public rollout with live investment functionality, and production release.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Phase 4 — Scaling</h3>
+          <p>Regional growth, new financial products, increased assets under management, and ecosystem partnerships.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+  <!-- ================= COST STRUCTURE SECTION ================= -->
+
+<section class="fade-up" id="cost-structure">
+
+  <div class="section-title">
+    <span class="roadmap-tag">Financial Architecture</span>
+
+    <h2>5.2 Cost Structure</h2>
+
+    <p>
+      The financial architecture of Linsece is designed around
+      strategic capital allocation, scalable fintech infrastructure,
+      and long-term software innovation.
+    </p>
+  </div>
+
+  <div class="cost-grid">
+
+    <!-- CARD 1 -->
+    <div class="cost-card">
+      <div class="cost-icon">💰</div>
+
+      <h3>Startup Liquidity</h3>
+
+      <p>
+        A specific <strong>$5 million</strong> capital requirement
+        allocated for market entry, operational deployment,
+        licensing, and early-stage expansion.
+      </p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="cost-card">
+      <div class="cost-icon">🏢</div>
+
+      <h3>Corporate Capital</h3>
+
+      <p>
+        General capital reserves maintained by the Linsece Company
+        to support long-term scalability, liquidity stability,
+        and financial resilience.
+      </p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="cost-card">
+      <div class="cost-icon">💻</div>
+
+      <h3>Software R&D</h3>
+
+      <p>
+        Continuous investment in proprietary application software,
+        cybersecurity systems, AI analytics, and fintech innovation.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= PREMIUM INTERACTIVE ORDER PANEL ================= -->
+
+<section id="order-book">
+
+  <div class="section-title center">
+    <h2>Investment Order Panel</h2>
+
+    <p>
+      Execute secure investment transactions through the Linsece brokerage interface.
+      Users can place limit buy and sell orders with live portfolio monitoring.
+    </p>
+  </div>
+
+  <div class="trading-layout">
+
+    <!-- ================= LEFT SIDE ================= -->
+    <div class="trading-card">
+
+      <!-- TOP BAR -->
+      <div class="top-bar">
+
+       <div class="stock-selector">
+
+  <select id="stockSelect">
+  <option value="" selected disabled>
+    Search & Select Fund
+  </option>
+
+  <option value="AZGOLD">AZ GOLD</option>
+  <option value="BTFH">BTFH</option>
+  <option value="XAGUSD">XAG US</option>
+  <option value="ISLAMIC">CI EGX33</option>
+</select>
+
+  <p>Egyptian Exchange • EGX</p>
+
+</div>
+
+        <div class="market-status">
+          ● Market Open
+        </div>
+
+      </div>
+
+      <!-- LIVE PRICE -->
+      <div class="live-price-box">
+
+        <div>
+          <span>Current Price</span>
+          <h1>0.00 EGP</h1>
+        </div>
+
+        <div class="price-change">
+          +0.00%
+        </div>
+
+      </div>
+
+      <div class="mini-stats">
+
+  <div class="mini-card">
+    <small>Low</small>
+    <strong id="lowPrice">0.00</strong>
+  </div>
+
+  <div class="mini-card">
+    <small>High</small>
+    <strong id="highPrice">0.00</strong>
+  </div>
+
+  <div class="mini-card">
+    <small>Volume</small>
+    <strong id="volumeValue">0.00</strong>
+  </div>
+
+</div>
+      <!-- BUY SELL TOGGLE -->
+      <div class="trade-toggle">
+
+        <button class="trade-btn active" id="buyBtn">
+          Buy
+        </button>
+
+        <button class="trade-btn" id="sellBtn">
+          Sell
+        </button>
+
+      </div>
+
+      <!-- ORDER FORM -->
+      <div class="order-form">
+
+        <div class="form-grid">
+
+          <div class="input-box">
+            <label>Portfolio Number</label>
+            <input type="text" value="S000105143-EGP">
+          </div>
+
+          <div class="input-box">
+            <label>Order Type</label>
+
+            <select>
+              <option>Limit Order</option>
+              <option>Market Order</option>
+              <option>Stop Order</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- INPUTS -->
+        <div class="form-grid">
+
+          <div class="input-box">
+            <label>Quantity</label>
+            <input type="number" id="qty" placeholder="0">
+          </div>
+
+          <div class="input-box">
+            <label>Limit Price</label>
+            <input type="number" id="price" placeholder="0">
+          </div>
+
+        </div>
+
+        <!-- SLIDER -->
+        <div class="slider-box">
+
+          <div class="slider-top">
+            <span>Investment Size</span>
+            <span id="sliderValue">50%</span>
+          </div>
+
+          <input type="range" min="0" max="100" value="50" id="rangeSlider">
+
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="summary-box">
+
+          <div class="summary-item">
+            <span>Estimated Total</span>
+            <strong id="totalValue">0.00 EGP</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Broker Fee</span>
+            <strong>0.5% - 1%</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Buying Power</span>
+            <strong>4M EGP</strong>
+          </div>
+
+        </div>
+
+        <!-- CHECKBOX -->
+        <div class="confirm-box">
+          <input type="checkbox" id="agree">
+          <label for="agree">
+            I confirm this investment order and accept platform conditions.
+          </label>
+        </div>
+
+        <!-- BUTTON -->
+        <button class="submit-order" id="submitBtn">
+          Execute Buy Order
+        </button>
+
+      </div>
+
+    </div>
+
+      <!-- ACTIVITY -->
+      <div class="activity-card">
+
+        <h3>Recent Orders</h3>
+
+        <div class="activity-item">
+          <div>
+            <strong>Buy Order</strong>
+            <p>500 Shares • Completed</p>
+          </div>
+
+          <span class="green">+11,010 EGP</span>
+        </div>
+
+        <div class="activity-item">
+          <div>
+            <strong>Sell Order</strong>
+            <p>120 Shares • Pending</p>
+          </div>
+
+          <span class="red">-2,640 EGP</span>
+        </div>
+
+        <div class="activity-item">
+          <div>
+            <strong>Buy Order</strong>
+            <p>1,200 Shares • Completed</p>
+          </div>
+
+          <span class="green">+26,424 EGP</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="section-title">
+      <h2>Investor Testimonials</h2>
+      <p>Early investor feedback highlights the platform’s simplicity, transparency, and accessibility for beginner users.</p>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>“Linsece transformed investing into a simple and understandable experience. The platform removed the complexity that usually discourages beginner investors from entering the market.”</p>
+        <h4>— Early Investor</h4>
+      </div>
+      <div class="testimonial">
+        <p>“The user experience feels modern, secure, and highly professional. Linsece made portfolio management accessible even without previous market knowledge.”</p>
+        <h4>— Retail Investor</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="team-subtitle">Research Team</div>
+    <h2 class="team-title">Meet the Team</h2>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-image">
+        </div>
+        <div class="team-name">Ann Nabil Saleh</div>
+        <div class="team-role">Research & Strategy</div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-image">
+        </div>
+        <div class="team-name">Jana Ahmed Abobakr</div>
+        <div class="team-role">Business Analysis</div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-image">
+        </div>
+        <div class="team-name">Jana Hossam Eldeen</div>
+        <div class="team-role">Fintech Operations</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h3>Linsece Online Brokerage</h3>
+        <p>A modern fintech platform democratizing mutual fund investments through secure technology, professional fund management, and intelligent digital experiences.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Email: contact@linsece.com</p>
+        <p><a href="https://www.linsece.com" target="_blank">www.linsece.com</a></p>
+        <p><a href="https://www.linkedin.com" target="_blank">LinkedIn</a></p>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <p><a href="#">Terms & Conditions</a></p>
+        <p><a href="#">Privacy Policy</a></p>
+        <p><a href="#">Security & Compliance</a></p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 Linsece Online Brokerage. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script>
+
+const buyBtn = document.getElementById("buyBtn");
+const sellBtn = document.getElementById("sellBtn");
+const submitBtn = document.getElementById("submitBtn");
+
+const qty = document.getElementById("qty");
+const price = document.getElementById("price");
+const totalValue = document.getElementById("totalValue");
+
+const slider = document.getElementById("rangeSlider");
+const sliderValue = document.getElementById("sliderValue");
+
+const stockSelect = document.getElementById("stockSelect");
+
+/* ================= BUY / SELL ================= */
+
+buyBtn.addEventListener("click", () => {
+  buyBtn.classList.add("active");
+  sellBtn.classList.remove("active");
+
+  submitBtn.textContent = "Execute Buy Order";
+  submitBtn.style.background =
+    "linear-gradient(135deg,#2fa84f,#43d66c)";
+});
+
+sellBtn.addEventListener("click", () => {
+  sellBtn.classList.add("active");
+  buyBtn.classList.remove("active");
+
+  submitBtn.textContent = "Execute Sell Order";
+  submitBtn.style.background =
+    "linear-gradient(135deg,#e63946,#ff5b66)";
+});
+
+/* ================= TOTAL CALCULATION ================= */
+
+function updateTotal() {
+  const q = parseFloat(qty.value) || 0;
+  const p = parseFloat(price.value) || 0;
+
+  const total = q * p;
+
+  totalValue.textContent =
+    total.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + " EGP";
+}
+
+qty.addEventListener("input", updateTotal);
+price.addEventListener("input", updateTotal);
+
+/* ================= SLIDER ================= */
+
+slider.addEventListener("input", () => {
+  sliderValue.textContent = slider.value + "%";
+});
+
+/* ================= FUNDS DATA ================= */
+
+const fundsData = {
+  BTFH: {
+    price: 3.08,
+    low: 2.80,
+    high: 3.90,
+    volume: "3.4M",
+    change: 2.35
+  },
+
+  XAGUSD: {
+    price: 75.02,
+    low: 74.57,
+    high: 75.47,
+    volume: "5.8M",
+    change: 1.48
+  },
+
+  AZGOLD: {
+    price: 19.75,
+    low: 19.05,
+    high: 20.22,
+    volume: "8.1M",
+    change: 3.90
+  },
+
+  ISLAMIC: {
+    price: 48.02,
+    low: 47.63,
+    high: 48.80,
+    volume: "2.7M",
+    change: 2.46
+  }
+};
+
+/* ================= STOCK CHANGE ================= */
+
+stockSelect.addEventListener("change", () => {
+
+  if (!stockSelect.value) return;
+
+  const fund = fundsData[stockSelect.value];
+
+  if (!fund) return;
+
+  document.querySelector(".live-price-box h1").textContent =
+    fund.price.toFixed(2) + " EGP";
+
+  document.getElementById("lowPrice").textContent =
+    fund.low.toFixed(2);
+
+  document.getElementById("highPrice").textContent =
+    fund.high.toFixed(2);
+
+  document.getElementById("volumeValue").textContent =
+    fund.volume;
+
+  const changeBox = document.querySelector(".price-change");
+
+  changeBox.textContent =
+    (fund.change >= 0 ? "+" : "") +
+    fund.change.toFixed(2) +
+    "%";
+
+  changeBox.style.color =
+    fund.change >= 0
+      ? "#7dffab"
+      : "#ff6b6b";
+
+  price.value = fund.price.toFixed(2);
+
+  updateTotal();
+});
+
+/* ================= EXECUTE ORDER ================= */
+
+submitBtn.addEventListener("click", () => {
+
+  if (!stockSelect.value) {
+    alert("Please select a fund first.");
+    return;
+  }
+
+  const q = parseFloat(qty.value);
+  const p = parseFloat(price.value);
+
+  const agree =
+    document.getElementById("agree").checked;
+
+  if (!q || q <= 0) {
+    alert("Please enter a valid quantity.");
+    return;
+  }
+
+  if (!p || p <= 0) {
+    alert("Please enter a valid price.");
+    return;
+  }
+
+  if (!agree) {
+    alert("Please confirm the agreement first.");
+    return;
+  }
+
+  const total = q * p;
+
+  const orderType =
+    buyBtn.classList.contains("active")
+      ? "BUY"
+      : "SELL";
+
+  alert(
+    `${orderType} Order Executed Successfully\n\n` +
+    `Fund: ${stockSelect.options[stockSelect.selectedIndex].text}\n` +
+    `Quantity: ${q}\n` +
+    `Price: ${p.toFixed(2)} EGP\n` +
+    `Total: ${total.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })} EGP`
+  );
+
+  qty.value = "";
+  updateTotal();
+
+  slider.value = 50;
+  sliderValue.textContent = "50%";
+
+  document.getElementById("agree").checked = false;
+});
+
+/* ================= INITIAL LOAD ================= */
+
+stockSelect.selectedIndex = 0;
+
+document.querySelector(".live-price-box h1").textContent =
+  "0.00 EGP";
+
+document.getElementById("lowPrice").textContent =
+  "0.00";
+
+document.getElementById("highPrice").textContent =
+  "0.00";
+
+document.getElementById("volumeValue").textContent =
+  "0.00";
+
+document.querySelector(".price-change").textContent =
+  "+0.00%";
+
+price.value = "";
+qty.value = "";
+
+updateTotal();
+</script>
+</body>
+</html>
+
+
